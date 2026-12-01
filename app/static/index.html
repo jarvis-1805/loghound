@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LogHound - DFIR Log Analysis</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>LogHound</h1>
+      <span class="tagline">local DFIR log analysis</span>
+    </div>
+    <div id="status" class="status"><span class="dot"></span><span id="status-text">checking Ollama...</span></div>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Analyze a log file</h2>
+      <div class="path-row">
+        <input id="path-input" type="text" spellcheck="false"
+               placeholder="C:\logs\auth.log   (csv, txt or log files)">
+        <button id="analyze-btn">Analyze</button>
+      </div>
+      <div id="progress" class="progress hidden"></div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h2>Results</h2>
+        <div id="result" class="result">
+          <p class="muted">No analysis yet. Enter a file path above and press Analyze.</p>
+        </div>
+      </div>
+
+      <div class="card chat-card">
+        <h2>Chat</h2>
+        <div id="chat-log" class="chat-log">
+          <p class="muted">Ask follow-up questions about the analyzed log once an analysis finishes.</p>
+        </div>
+        <form id="chat-form" class="chat-form">
+          <input id="chat-input" type="text" autocomplete="off"
+                 placeholder="e.g. summarise the failed login attempts" disabled>
+          <button id="chat-btn" type="submit" disabled>Send</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# Generated reports (contain analyzed log data - never commit)
+reports/*
+!reports/.gitkeep
+
+# Local models / large binaries (never commit model weights)
+*.gguf
+models/
+
+# Environment / editor
+.env
+.vscode/
+.idea/
+.claude/
+.DS_Store
+Thumbs.db
