@@ -2,6 +2,7 @@ const $ = (id) => document.getElementById(id);
 
 let lastJobId = null;
 let chatHistory = [];
+let chatBusy = false;
 
 function setStatus(kind, text) {
   document.querySelector('#status .dot').className = 'dot ' + kind;
@@ -162,7 +163,9 @@ function renderResult(result, jobId) {
 function enableChat() {
   $('chat-input').disabled = false;
   $('chat-btn').disabled = false;
-  $('chat-log').replaceChildren(el('p', 'muted', 'Analysis loaded. Ask anything about this log.'));
+  $('chat-log').replaceChildren(
+    el('p', 'muted', 'Analysis loaded. Ask anything, or give a task: search lines, count events, build a timeline, list IPs/users, extract IOCs.')
+  );
   chatHistory = [];
 }
 
@@ -176,15 +179,18 @@ function addBubble(role, text) {
 
 async function sendChat(event) {
   event.preventDefault();
+  if (chatBusy) return;
   const input = $('chat-input');
   const text = input.value.trim();
   if (!text || !lastJobId) return;
   input.value = '';
+  chatBusy = true;
+  input.disabled = true;
+  $('chat-btn').disabled = true;
   const history = chatHistory.slice(-8);
   chatHistory.push({ role: 'user', content: text });
   addBubble('user', text);
   const pending = addBubble('assistant', 'thinking...');
-  $('chat-btn').disabled = true;
   try {
     const response = await fetch('/api/chat', {
       method: 'POST',
@@ -193,12 +199,22 @@ async function sendChat(event) {
     });
     const data = await response.json();
     if (!response.ok) throw new Error(data.detail || 'Chat failed');
+    if (Array.isArray(data.tools) && data.tools.length) {
+      const chips = el('div', 'tool-chips');
+      for (const tool of data.tools) {
+        chips.append(el('span', 'tool-chip', tool.summary));
+      }
+      $('chat-log').insertBefore(chips, pending);
+    }
     pending.textContent = data.reply.replace(/^ANSWER:\s*/, '');
     chatHistory.push({ role: 'assistant', content: data.reply });
   } catch (error) {
     pending.textContent = 'Error: ' + error.message;
   } finally {
+    chatBusy = false;
+    input.disabled = false;
     $('chat-btn').disabled = false;
+    input.focus();
     $('chat-log').scrollTop = $('chat-log').scrollHeight;
   }
 }

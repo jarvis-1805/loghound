@@ -10,7 +10,7 @@ No cloud APIs, no API keys, no log data leaving your system.
 - **Supports `.csv`, `.txt` and `.log`** files (UTF-8 / UTF-16 / Windows-1252 encodings, common timestamp formats, configurable CSV delimiters).
 - **Deterministic parsing first**: line counts, time range, severity counts, top source IPs, normalized message templates and a ranked sample of suspicious lines - computed in Python, not by the LLM.
 - **Chunked LLM analysis**: suspicious excerpts are split into bounded windows, analyzed separately, then reduced into one incident-style assessment. Large files are never dumped whole into the model.
-- **Grounded chat**: follow-up questions are answered using the file profile, prior findings and keyword-retrieved evidence lines.
+- **Grounded chat with task tools**: ask questions or give tasks - search all lines, count matches, build a timeline, list top IPs/users/paths, extract IOCs, inspect line context, and aggregate CSV columns. Queries are executed deterministically over the full file in Python; the LLM interprets the results.
 - **Text report**: every analysis writes a timestamped `.txt` report to `reports/` including the file's SHA-256 hash, profile statistics, suspicious lines and the LLM assessment.
 - **Prompt-injection aware**: log content is treated as untrusted data; instruction-like text inside logs is reported as possible log injection, never followed.
 - **Fully local model**: runs on [Ollama](https://ollama.com) - works air-gapped once the model is pulled.
@@ -74,6 +74,8 @@ Set environment variables before starting the server:
 | `LOGHOUND_NUM_CTX` | `8192` | Context window per request |
 | `LOGHOUND_CHUNK_CHARS` | `12000` | Approx. characters per analyzed excerpt |
 | `LOGHOUND_MAX_CHUNKS` | `3` | Maximum excerpts analyzed per file |
+| `LOGHOUND_REPORT_TOKENS` | `1400` | Token budget for the final report |
+| `LOGHOUND_CHAT_TOKENS` | `400` | Token budget for each chat answer |
 | `LOGHOUND_TIMEOUT` | `900` | Per-request timeout in seconds (CPU inference is slow) |
 
 ## Security notes

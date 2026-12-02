@@ -150,6 +150,17 @@ a.download { display: inline-block; margin-top: 14px; color: var(--accent); font
 .bubble.user { align-self: flex-end; background: var(--accent-dark); color: #eafffb; }
 .bubble.assistant { align-self: flex-start; background: var(--panel-2); border: 1px solid var(--border); font-family: var(--mono); font-size: 12.5px; }
 
+.tool-chips { display: flex; flex-wrap: wrap; gap: 6px; align-self: flex-start; max-width: 92%; }
+.tool-chip {
+  font-size: 10.5px;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 2px 9px;
+  background: var(--panel-2);
+  font-family: var(--mono);
+}
+
 .chat-form { display: flex; gap: 10px; margin-top: 12px; }
 
 @media (max-width: 900px) {

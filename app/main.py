@@ -108,7 +108,7 @@ def chat(request: ChatRequest):
     if not message:
         raise HTTPException(status_code=400, detail="Message is empty")
     try:
-        reply = analyzer.chat(
+        return analyzer.chat(
             message,
             _clean_history(request.history),
             context["profile"],
@@ -116,7 +116,6 @@ def chat(request: ChatRequest):
         )
     except RuntimeError as exc:
         raise HTTPException(status_code=502, detail=str(exc)) from exc
-    return {"reply": reply}
 
 
 @app.get("/api/health")
